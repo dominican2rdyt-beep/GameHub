@@ -1,0 +1,385 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #080a10;
+  --surface: #0d1117;
+  --border: rgba(255,255,255,0.07);
+  --text: #e8eaf0;
+  --muted: #6b7280;
+  --roblox: #e31a2e;
+  --roblox-glow: rgba(227, 26, 46, 0.4);
+  --minecraft: #5a9a28;
+  --minecraft-glow: rgba(90, 154, 40, 0.4);
+  --discord: #5865f2;
+  --discord-glow: rgba(88, 101, 242, 0.4);
+}
+
+html, body {
+  min-height: 100vh;
+  background: var(--bg);
+  font-family: 'Rajdhani', sans-serif;
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background:
+    radial-gradient(ellipse at 60% 40%, rgba(88,101,242,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 30% 70%, rgba(227,26,46,0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(90,154,40,0.04) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+  animation: bgShift 12s ease-in-out infinite alternate;
+}
+
+@keyframes bgShift {
+  0%   { transform: translate(0, 0); }
+  100% { transform: translate(2%, 1%); }
+}
+
+.wrapper {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  gap: 60px;
+}
+
+/* ── HEADER ── */
+.header { text-align: center; animation: fadeDown 0.8s ease both; }
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.header-label {
+  font-size: 11px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.header h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 900;
+  letter-spacing: 2px;
+  background: linear-gradient(135deg, #ffffff 30%, #8b9dc3 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.1;
+}
+
+.header p {
+  margin-top: 12px;
+  font-size: 1rem;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+/* ── CARDS ── */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: center;
+  width: 100%;
+  max-width: 960px;
+}
+
+.card {
+  position: relative;
+  flex: 1 1 260px;
+  max-width: 300px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 36px 28px 32px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(.23,1,.32,1), box-shadow 0.3s ease, border-color 0.3s ease;
+  animation: fadeUp 0.8s ease both;
+  user-select: none;
+}
+
+.card:nth-child(1) { animation-delay: 0.1s; }
+.card:nth-child(2) { animation-delay: 0.22s; }
+.card:nth-child(3) { animation-delay: 0.34s; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(32px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.04), transparent);
+  transition: left 0.5s ease;
+  pointer-events: none;
+}
+
+.card:hover { transform: translateY(-6px) scale(1.02); }
+.card:hover::after { left: 150%; }
+.card:hover::before { opacity: 1; }
+.card:active { transform: translateY(-2px) scale(0.99); }
+
+.card-roblox:hover    { border-color: rgba(227,26,46,0.5);  box-shadow: 0 0 40px var(--roblox-glow),   0 20px 40px rgba(0,0,0,0.4); }
+.card-minecraft:hover { border-color: rgba(90,154,40,0.5);  box-shadow: 0 0 40px var(--minecraft-glow), 0 20px 40px rgba(0,0,0,0.4); }
+.card-discord:hover   { border-color: rgba(88,101,242,0.5); box-shadow: 0 0 40px var(--discord-glow),   0 20px 40px rgba(0,0,0,0.4); }
+
+.card-roblox::before   { background: radial-gradient(circle at 50% 0%, var(--roblox-glow) 0%, transparent 70%); }
+.card-minecraft::before{ background: radial-gradient(circle at 50% 0%, var(--minecraft-glow) 0%, transparent 70%); }
+.card-discord::before  { background: radial-gradient(circle at 50% 0%, var(--discord-glow) 0%, transparent 70%); }
+
+/* ── ICON ── */
+.icon-wrap {
+  width: 72px; height: 72px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.card-roblox    .icon-wrap { background: linear-gradient(135deg,#c0001f,#e31a2e); box-shadow: 0 8px 24px rgba(227,26,46,0.35); }
+.card-minecraft .icon-wrap { background: linear-gradient(135deg,#3d6b1a,#5a9a28); box-shadow: 0 8px 24px rgba(90,154,40,0.35); }
+.card-discord   .icon-wrap { background: linear-gradient(135deg,#4752c4,#5865f2); box-shadow: 0 8px 24px rgba(88,101,242,0.35); }
+
+.icon-wrap svg { width: 38px; height: 38px; fill: #fff; }
+
+.pulse-dot {
+  position: absolute;
+  top: -4px; right: -4px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--surface);
+}
+
+.card-roblox    .pulse-dot { background: var(--roblox); }
+.card-minecraft .pulse-dot { background: var(--minecraft); }
+.card-discord   .pulse-dot { background: var(--discord); }
+
+.pulse-dot::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  animation: pulseRing 2s ease-out infinite;
+}
+
+.card-roblox    .pulse-dot::before { background: var(--roblox); }
+.card-minecraft .pulse-dot::before { background: var(--minecraft); }
+.card-discord   .pulse-dot::before { background: var(--discord); }
+
+@keyframes pulseRing {
+  0%   { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+/* ── CARD TEXT ── */
+.card-name {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.card-desc {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-bottom: 28px;
+}
+
+/* ── BUTTON ── */
+.launch-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: none;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.card-roblox    .launch-btn { background: rgba(227,26,46,0.15);  color: var(--roblox);   border: 1px solid rgba(227,26,46,0.3); }
+.card-minecraft .launch-btn { background: rgba(90,154,40,0.15);  color: var(--minecraft); border: 1px solid rgba(90,154,40,0.3); }
+.card-discord   .launch-btn { background: rgba(88,101,242,0.15); color: var(--discord);  border: 1px solid rgba(88,101,242,0.3); }
+
+.card-roblox    .launch-btn:hover { background: var(--roblox);   color:#fff; border-color:var(--roblox);   box-shadow:0 0 20px var(--roblox-glow); }
+.card-minecraft .launch-btn:hover { background: var(--minecraft); color:#fff; border-color:var(--minecraft); box-shadow:0 0 20px var(--minecraft-glow); }
+.card-discord   .launch-btn:hover { background: var(--discord);  color:#fff; border-color:var(--discord);  box-shadow:0 0 20px var(--discord-glow); }
+
+.btn-arrow { margin-left: auto; transition: transform 0.2s ease; }
+.launch-btn:hover .btn-arrow { transform: translateX(4px); }
+
+/* ── MODAL ── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(4,6,12,0.85);
+  backdrop-filter: blur(12px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active { opacity: 1; pointer-events: all; }
+
+.modal {
+  background: #0f1318;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 40px 36px;
+  width: 100%;
+  max-width: 400px;
+  transform: scale(0.92) translateY(16px);
+  transition: transform 0.35s cubic-bezier(.23,1,.32,1);
+  position: relative;
+  overflow: hidden;
+}
+
+.modal-overlay.active .modal { transform: scale(1) translateY(0); }
+
+.modal-glow {
+  position: absolute;
+  top: -60px; left: 50%;
+  transform: translateX(-50%);
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  filter: blur(50px);
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.modal-icon-wrap {
+  width: 64px; height: 64px;
+  border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+}
+
+.modal-icon-wrap svg { width: 34px; height: 34px; fill: #fff; }
+
+.modal h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: center;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.modal-sub {
+  font-size: 0.88rem;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.55;
+  margin-bottom: 8px;
+}
+
+.modal-url {
+  display: block;
+  text-align: center;
+  font-size: 0.82rem;
+  font-family: monospace;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.05);
+  color: var(--muted);
+  margin-bottom: 28px;
+  word-break: break-all;
+}
+
+.modal-actions { display: flex; gap: 12px; }
+
+.btn-cancel {
+  flex: 1;
+  padding: 13px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-cancel:hover { border-color: rgba(255,255,255,0.2); color: #fff; }
+
+.btn-open {
+  flex: 1.4;
+  padding: 13px;
+  border-radius: 12px;
+  border: none;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  color: #fff;
+  transition: all 0.25s ease;
+}
+
+.footer {
+  font-size: 0.78rem;
+  color: #2d3748;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  animation: fadeUp 1s 0.5s ease both;
+}
